@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>stefania Brows & nails — @stefinail.tech</title>
+  <style>
+    :root {
+      --bg-top: #fdf6f9;
+      --bg-bottom: #f7e8ef;
+      --card: rgba(255, 255, 255, 0.88);
+      --plum: #741b47;
+      --plum-soft: #8c2d5c;
+      --mauve: #c27ba0;
+      --magenta: #d64c8f;
+      --text: #2d1824;
+      --muted: #6e4e60;
+      --border: rgba(194, 123, 160, 0.35);
+      --ok-bg: #eefaf2;
+      --ok-text: #1c6b3b;
+      --star: #e5a91a;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .floral-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.22;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(214, 76, 143, 0.35) 0, transparent 28%),
+        radial-gradient(circle at 88% 18%, rgba(194, 123, 160, 0.35) 0, transparent 30%),
+        radial-gradient(circle at 50% 92%, rgba(116, 27, 71, 0.18) 0, transparent 34%);
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 16px 14px 48px;
+    }
+
+    header {
+      background: var(--card);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      text-align: center;
+      box-shadow: 0 10px 28px rgba(116, 27, 71, 0.08);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.55rem;
+      letter-spacing: 0.06em;
+      color: var(--plum);
+    }
+
+    header p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .banner {
+      margin-top: 12px;
+      background: #fff0f6;
+      border: 1px solid var(--magenta);
+      color: var(--plum);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .banner.show { display: block; }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    nav button {
+      flex: 1 1 auto;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--plum);
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    nav button.active {
+      background: linear-gradient(135deg, var(--plum), var(--magenta));
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .panel {
+      display: none;
+      background: var(--card);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 10px 28px rgba(116, 27, 71, 0.06);
+    }
+
+    .panel.active { display: block; }
+
+    h2 { margin: 0 0 12px; font-size: 1.2rem; color: var(--plum); }
+    h3 { margin: 16px 0 8px; font-size: 1rem; color: var(--plum-soft); }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--plum);
+      margin: 10px 0 4px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+
+    textarea { resize: vertical; min-height: 76px; }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 560px) {
+      .row { grid-template-columns: 1fr; }
+    }
+
+    .checks { display: grid; gap: 6px; margin-top: 6px; }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      border-radius: 10px;
+    }
+
+    .check-item input { width: auto; margin: 0; }
+
+    .price-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #fdf0f6;
+      border: 1px solid var(--mauve);
+      font-weight: 700;
+      color: var(--plum);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .btn {
+      margin-top: 12px;
+      width: 100%;
+      padding: 12px 14px;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--plum), var(--magenta));
+      color: #fff;
+    }
+
+    .btn.secondary {
+      background: #fff;
+      color: var(--plum);
+      border: 1px solid var(--plum);
+    }
+
+    .btn-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    @media (max-width: 560px) {
+      .btn-group { grid-template-columns: 1fr; }
+    }
+
+    .confirm-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      border: 1px solid #9bd1b0;
+      display: none;
+    }
+
+    .confirm-box.show { display: block; }
+
+    .price-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    .price-table td { padding: 7px 4px; border-bottom: 1px dashed var(--border); }
+    .price-table td:last-child {
+      text-align: right;
+      font-weight: 600;
+      color: var(--plum);
+      white-space: nowrap;
+    }
+
+    .info-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+    .info-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    .heart-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--mauve);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.78rem;
+    }
+
+    .q-row {
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      background: rgba(255, 255, 255, 0.7);
+      font-size: 0.88rem;
+    }
+
+    .q-controls { display: flex; gap: 12px; margin-top: 6px; align-items: center; flex-wrap: wrap; }
+    .q-note { color: var(--muted); font-size: 0.8rem; font-style: italic; }
+
+    canvas.sig {
+      width: 100%;
+      height: 140px;
+      border: 1.5px dashed var(--mauve);
+      border-radius: 12px;
+      background: #fff;
+      touch-action: none;
+      display: block;
+    }
+
+    .stamps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 12px 0; }
+    .stamp {
+      padding: 12px 6px;
+      text-align: center;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .stamp.done {
+      background: linear-gradient(135deg, var(--plum), var(--magenta));
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .list-card {
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      font-size: 0.88rem;
+    }
+
+    .star-picker {
+      display: flex;
+      gap: 6px;
+      margin: 6px 0 4px;
+    }
+    .star-btn {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 1.35rem;
+      line-height: 1;
+      color: #d6c5ce;
+      cursor: pointer;
+    }
+    .star-btn.on {
+      color: var(--star);
+      border-color: var(--star);
+      background: #fff9ec;
+    }
+    .review-stars {
+      color: var(--star);
+      letter-spacing: 0.08em;
+      font-size: 1rem;
+    }
+    .review-media {
+      margin-top: 8px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 8px;
+    }
+    .review-media img,
+    .review-media video {
+      width: 100%;
+      max-height: 180px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #000;
+    }
+    .hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    footer button {
+      background: none;
+      border: none;
+      color: var(--muted);
+      text-decoration: underline;
+      cursor: pointer;
+      font-size: 0.82rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--plum);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      z-index: 99;
+      display: none;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="floral-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <header>
+      <h1>STEFINAIL.TECH</h1>
+      <p>stefania Brows &amp; nails • Bumbești-Jiu</p>
+      <div id="slotBanner" class="banner"></div>
+    </header>
+
+    <nav aria-label="Navigare principală">
+      <button type="button" class="active" data-tab="booking">Programare</button>
+      <button type="button" data-tab="prices">Prețuri</button>
+      <button type="button" data-tab="info">Informații</button>
+      <button type="button" data-tab="brows">Fișă Brows</button>
+      <button type="button" data-tab="loyalty">Fidelitate</button>
+      <button type="button" data-tab="reviews">Recenzii</button>
+    </nav>
+
+    <section id="tab-booking" class="panel active">
+      <h2>Programare nouă</h2>
+      <div class="row">
+        <div>
+          <label for="clientName">Nume și prenume</label>
+          <input id="clientName" type="text" placeholder="Ex: Maria Popescu" />
+        </div>
+        <div>
+          <label for="clientPhone">Telefon</label>
+          <input id="clientPhone" type="tel" placeholder="07xx xxx xxx" />
+        </div>
+      </div>
+
+      <label for="serviceSelect">Serviciu</label>
+      <select id="serviceSelect">
+        <option value="semi">Semi — 90 lei</option>
+        <option value="gel12">Gel mărimea 1-2 — 110 lei</option>
+        <option value="gel34">Gel mărimea 3-4 — 130 lei</option>
+        <option value="gel5">Gel mărimea 5+ — 150 lei</option>
+        <option value="pedi">Pedichiură — 70 lei</option>
+        <option value="brows1">Stilizare sprâncene (pensat) — 20 lei</option>
+        <option value="brows2">Pensat + Vopsit — 40 lei</option>
+        <option value="brows3">Pensat + Laminat — 70 lei</option>
+        <option value="brows4">Pensat + Laminat + Vopsit — 85 lei</option>
+      </select>
+
+      <div id="nailsExtrasWrap">
+        <label class="check-item" style="margin-top:10px;">
+          <input id="maintenanceCheck" type="checkbox" />
+          <span>Întreținere unghii (3–4 săptămâni) — <strong>-10 lei</strong></span>
+        </label>
+
+        <label>Extra unghii (opțional)</label>
+        <div class="checks">
+          <label class="check-item"><input type="checkbox" class="extraCheck" data-label="French glass" data-price="15" /> French glass (+15 lei)</label>
+          <label class="check-item"><input type="checkbox" class="extraCheck" data-label="French pe 3+ unghii" data-price="10" /> French pe 3+ unghii (+10 lei)</label>
+          <label class="check-item"><input type="checkbox" class="extraCheck" data-label="Modele complexe" data-price="15" /> Modele complexe (+15 lei)</label>
+          <label class="check-item"><input type="checkbox" class="extraCheck" data-label="Demontare" data-price="30" /> Demontare (30 lei)</label>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="bookingDate">Data (Luni–Sâmbătă)</label>
+          <input id="bookingDate" type="date" />
+        </div>
+        <div>
+          <label for="bookingTime">Ora</label>
+          <select id="bookingTime">
+            <option>09:00</option>
+            <option>11:00</option>
+            <option>13:30</option>
+            <option>15:30</option>
+            <option>17:30</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="price-box">
+        <span>Total estimat</span>
+        <span id="totalPrice">90 lei</span>
+      </div>
+
+      <button type="button" class="btn" id="confirmBookingBtn">Confirmă programarea</button>
+
+      <div id="confirmBox" class="confirm-box">
+        <div id="confirmText"></div>
+        <div class="btn-group">
+          <button type="button" class="btn" id="sendWaBtn">Trimite pe WhatsApp</button>
+          <button type="button" class="btn secondary" id="copyIgBtn">Copiază &amp; deschide Instagram</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-prices" class="panel">
+      <h2>Price List — Nails &amp; Brows</h2>
+      <h3>Nails</h3>
+      <table class="price-table">
+        <tr><td>Semi</td><td>90 lei</td></tr>
+        <tr><td>Gel mărimea 1-2</td><td>110 lei</td></tr>
+        <tr><td>Gel mărimea 3-4</td><td>130 lei</td></tr>
+        <tr><td>Gel mărimea 5+</td><td>150 lei</td></tr>
+        <tr><td>Întreținere (doar unghii)</td><td>-10 lei</td></tr>
+        <tr><td>Pedichiură</td><td>70 lei</td></tr>
+      </table>
+
+      <h3>Extra (doar unghii)</h3>
+      <table class="price-table">
+        <tr><td>French glass</td><td>+15 lei</td></tr>
+        <tr><td>French pe 3+ unghii</td><td>+10 lei</td></tr>
+        <tr><td>Modele complexe</td><td>+15/20 lei</td></tr>
+        <tr><td>Demontare</td><td>30 lei</td></tr>
+        <tr><td>3 unghii lipsă</td><td>preț întreg</td></tr>
+      </table>
+
+      <h3>Brows (fără reducere de întreținere)</h3>
+      <table class="price-table">
+        <tr><td>Stilizare sprâncene (pensat)</td><td>20 lei</td></tr>
+        <tr><td>Pensat + Vopsit</td><td>40 lei</td></tr>
+        <tr><td>Pensat + Laminat</td><td>70 lei</td></tr>
+        <tr><td>Pensat + Laminat + Vopsit</td><td>85 lei</td></tr>
+      </table>
+    </section>
+
+    <section id="tab-info" class="panel">
+      <h2>Informații</h2>
+      <ul class="info-list">
+        <li><span class="heart-badge">♥</span> Programările se confirmă în prealabil.</li>
+        <li><span class="heart-badge">♥</span> Anulările se fac cu minim 24h înainte.</li>
+        <li><span class="heart-badge">♥</span> Nu veniți însoțite fără confirmare în prealabil.</li>
+        <li><span class="heart-badge">♥</span> Întreținerea la unghii se face la 3–4 săptămâni; depășirea se taxează preț întreg.</li>
+        <li><span class="heart-badge">♥</span> Întârzierile mai mari de 15 min pot duce la modificarea sau anularea serviciului.</li>
+        <li><span class="heart-badge">♥</span> Modelele complexe se taxează în plus.</li>
+        <li><span class="heart-badge">♥</span> Îmi rezerv dreptul de a alege clientele.</li>
+      </ul>
+    </section>
+
+    <section id="tab-brows" class="panel">
+      <h2>Fișă Client &amp; Consimțământ Brows</h2>
+      <div class="row">
+        <div><label for="browsName">Nume și prenume</label><input id="browsName" type="text" /></div>
+        <div><label for="browsPhone">Telefon</label><input id="browsPhone" type="tel" /></div>
+      </div>
+      <div class="row">
+        <div><label for="browsPhoto">Fototip</label><input id="browsPhoto" type="text" placeholder="Ex: II / III" /></div>
+        <div><label for="browsHair">Culoarea părului</label><input id="browsHair" type="text" placeholder="Ex: Șaten" /></div>
+      </div>
+
+      <div id="browsQuestions" style="margin-top:12px;"></div>
+
+      <h3>Declarație GDPR &amp; Drept de imagine</h3>
+      <div class="row">
+        <div>
+          <label for="gdprAgree">Prelucrare date (GDPR)</label>
+          <select id="gdprAgree"><option value="DA">DA</option><option value="NU">NU</option></select>
+        </div>
+        <div>
+          <label for="photoAgree">Drept de imagine (opțional)</label>
+          <select id="photoAgree"><option value="DA">DA</option><option value="NU">NU</option></select>
+        </div>
+      </div>
+
+      <label for="sigCanvas">Semnătura clientului</label>
+      <canvas id="sigCanvas" class="sig" width="600" height="140"></canvas>
+      <button type="button" class="btn secondary" id="clearSigBtn">Șterge semnătura</button>
+      <button type="button" class="btn" id="saveBrowsBtn">Salvează fișa Brows</button>
+
+      <h3>Indicații post-procedură (Sprâncene &amp; Gene)</h3>
+      <div class="list-card">
+        <strong>Primele 24h:</strong> fără apă, aburi, saună, machiaj sau frecare.<br />
+        <strong>După 24h:</strong> curățare blândă fără uleiuri/alcool, ser hidratant și periere zilnică.<br />
+        <strong>Repetare:</strong> vopsire la min. 2–3 săptămâni; laminare la 6–12 săptămâni.
+      </div>
+    </section>
+
+    <section id="tab-loyalty" class="panel">
+      <h2>Card de Fidelitate</h2>
+      <p style="color:var(--muted);font-size:0.9rem;">Activează-ți cardul digital. La 10 ștampile (♥) primești un beneficiu dedicat.</p>
+      <div class="row">
+        <div><label for="loyaltyName">Nume</label><input id="loyaltyName" type="text" placeholder="Numele tău" /></div>
+        <div><label for="loyaltyPhone">Telefon</label><input id="loyaltyPhone" type="tel" placeholder="07xx xxx xxx" /></div>
+      </div>
+      <button type="button" class="btn" id="activateCardBtn">Activează / Încarcă cardul</button>
+
+      <div id="loyaltyCardBox" style="display:none;margin-top:14px;">
+        <div class="list-card">
+          <strong id="cardOwner"></strong> • Cod: <span id="cardCode"></span> • Ștampile: <strong id="cardCount">0/10</strong>
+        </div>
+        <div class="stamps" id="stampsGrid"></div>
+      </div>
+    </section>
+
+    <section id="tab-reviews" class="panel">
+      <h2>Recenzii cliente</h2>
+      <div class="row">
+        <div>
+          <label for="revName">Numele tău</label>
+          <input id="revName" type="text" placeholder="Ex: Andreea" />
+        </div>
+        <div>
+          <label for="revService">Serviciu (opțional)</label>
+          <select id="revService">
+            <option value="">Alege serviciul...</option>
+            <option value="Semi">Semi</option>
+            <option value="Gel mărimea 1-2">Gel mărimea 1-2</option>
+            <option value="Gel mărimea 3-4">Gel mărimea 3-4</option>
+            <option value="Gel mărimea 5+">Gel mărimea 5+</option>
+            <option value="Pedichiură">Pedichiură</option>
+            <option value="Stilizare sprâncene">Stilizare sprâncene</option>
+            <option value="Pensat + Vopsit">Pensat + Vopsit</option>
+            <option value="Pensat + Laminat">Pensat + Laminat</option>
+            <option value="Pensat + Laminat + Vopsit">Pensat + Laminat + Vopsit</option>
+          </select>
+        </div>
+      </div>
+
+      <label>Evaluare</label>
+      <div class="star-picker" id="starPicker">
+        <button type="button" class="star-btn on" data-star="1">★</button>
+        <button type="button" class="star-btn on" data-star="2">★</button>
+        <button type="button" class="star-btn on" data-star="3">★</button>
+        <button type="button" class="star-btn on" data-star="4">★</button>
+        <button type="button" class="star-btn on" data-star="5">★</button>
+      </div>
+
+      <label for="revText">Experiența ta</label>
+      <textarea id="revText" placeholder="Scrie câteva cuvinte despre rezultat..."></textarea>
+
+      <label for="revMedia">Adaugă poze sau filmări (opțional)</label>
+      <input id="revMedia" type="file" accept="image/*,video/*" multiple />
+      <div class="hint">Fișierele se salvează local în browserul acestui dispozitiv (recomandat max. 3 poze / un video scurt).</div>
+
+      <button type="button" class="btn" id="submitReviewBtn">Publică recenzia</button>
+
+      <h3>Ce spun clientele</h3>
+      <div id="reviewsList"></div>
+    </section>
+
+    <section id="tab-admin" class="panel">
+      <h2>Administrare</h2>
+      <div id="adminLock">
+        <label for="pinInput">Cod de acces</label>
+        <input id="pinInput" type="password" inputmode="numeric" />
+        <button type="button" class="btn" id="unlockBtn">Intră</button>
+      </div>
+
+      <div id="adminBody" style="display:none;">
+        <label for="waSalonInput">Număr WhatsApp salon (format internațional, ex: 407XXXXXXXX)</label>
+        <input id="waSalonInput" type="tel" />
+        <button type="button" class="btn secondary" id="saveWaBtn">Salvează WhatsApp</button>
+
+        <h3>Anunță ore disponibile (notifică bannerul)</h3>
+        <input id="slotMsgInput" type="text" placeholder="Ex: Loc liber mâine la 11:00 și 15:30!" />
+        <button type="button" class="btn" id="publishSlotBtn">Publică anunțul</button>
+
+        <h3>Programări salvate</h3>
+        <div id="adminBookings"></div>
+
+        <h3>Carduri fidelitate</h3>
+        <div id="adminLoyalty"></div>
+
+        <h3>Moderare recenzii</h3>
+        <div id="adminReviews"></div>
+      </div>
+    </section>
+
+    <footer>
+      <button type="button" id="openAdminFooterBtn">Acces specialist</button>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const ADMIN_PIN_HASH = '1691999';
+    function simpleHash(str) {
+      let h = 0;
+      for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) >>> 0;
+      return String(h);
+    }
+
+    const SERVICES = [
+      { id: 'semi', name: 'Semi', cat: 'NAILS', price: 90 },
+      { id: 'gel12', name: 'Gel mărimea 1-2', cat: 'NAILS', price: 110 },
+      { id: 'gel34', name: 'Gel mărimea 3-4', cat: 'NAILS', price: 130 },
+      { id: 'gel5', name: 'Gel mărimea 5+', cat: 'NAILS', price: 150 },
+      { id: 'pedi', name: 'Pedichiură', cat: 'NAILS', price: 70 },
+      { id: 'brows1', name: 'Stilizare sprâncene (pensat)', cat: 'BROWS', price: 20 },
+      { id: 'brows2', name: 'Pensat + Vopsit', cat: 'BROWS', price: 40 },
+      { id: 'brows3', name: 'Pensat + Laminat', cat: 'BROWS', price: 70 },
+      { id: 'brows4', name: 'Pensat + Laminat + Vopsit', cat: 'BROWS', price: 85 }
+    ];
+
+    const BROWS_QUESTIONS = [
+      ['1. Erupții, psoriazis, eczemă pe zonă?', 'Fără procedură chimică / ceară.'],
+      ['2. Afecțiuni oculare sau alergii?', 'Necesită acordul medicului.'],
+      ['3. Intervenții chirurgicale în zonă?', 'Necesită acordul medicului.'],
+      ['4. Sarcină sau alăptare?', 'Necesită acordul medicului.'],
+      ['5. Tratament medicamentos / dermato?', 'Exfoliere chimică: așteptare 3–4 săpt.'],
+      ['6. Retinol / acizi / peeling în ultimele 14 zile?', 'Nu se efectuează laminare/ceară.'],
+      ['7. Reacții alergice la cosmetice?', 'Se notează în fișă.'],
+      ['8. Reacție la vopsirea părului?', 'Atenție PPD / amoniac.'],
+      ['9. Laminare anterioară?', 'Istoric procedură.'],
+      ['10. Disconfort la procedura anterioară?', 'Se ajustează protocolul.'],
+      ['11. Vopsit sprâncene/gene în ultimele 2 săpt.?', 'Procent redus PPD.'],
+      ['12. Micropigmentare / microblading în ultimele 3 luni?', 'Atenție la zonă.'],
+      ['13. Tratament oncologic în ultimele 12 luni?', 'Necesită acordul medicului.']
+    ];
+
+    const store = {
+      get(k, fallback) {
+        try { return JSON.parse(localStorage.getItem(k)) ?? fallback; }
+        catch { return fallback; }
+      },
+      set(k, v) {
+        try { localStorage.setItem(k, JSON.stringify(v)); return true; }
+        catch { return false; }
+      }
+    };
+
+    let bookings = store.get('stef_bookings', []);
+    let cards = store.get('stef_cards', {});
+    let browsForms = store.get('stef_brows', []);
+    let reviews = store.get('stef_reviews', []);
+    let waSalon = store.get('stef_wa', '40700000000');
+    let slotBanner = store.get('stef_banner', '');
+    let lastMessage = '';
+    let selectedStars = 5;
+
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function renderBanner() {
+      const el = document.getElementById('slotBanner');
+      if (slotBanner) {
+        el.textContent = '📢 ' + slotBanner;
+        el.classList.add('show');
+      } else {
+        el.classList.remove('show');
+      }
+    }
+
+    function showPanel(tabName) {
+      document.querySelectorAll('nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('tab-' + tabName).classList.add('active');
+      if (tabName === 'admin') renderAdmin();
+      if (tabName === 'reviews') renderReviews();
+    }
+
+    document.querySelectorAll('nav button').forEach(btn => {
+      btn.addEventListener('click', () => showPanel(btn.dataset.tab));
+    });
+    document.getElementById('openAdminFooterBtn').addEventListener('click', () => showPanel('admin'));
+
+    const serviceSelect = document.getElementById('serviceSelect');
+    function calcTotal() {
+      const svc = SERVICES.find(s => s.id === serviceSelect.value) || SERVICES[0];
+      const isNails = svc.cat === 'NAILS';
+      const nailsWrap = document.getElementById('nailsExtrasWrap');
+      const maint = document.getElementById('maintenanceCheck');
+      nailsWrap.style.display = isNails ? 'block' : 'none';
+      if (!isNails) {
+        maint.checked = false;
+        document.querySelectorAll('.extraCheck').forEach(c => { c.checked = false; });
+      }
+      let total = svc.price;
+      const extras = [];
+      if (isNails) {
+        if (maint.checked) {
+          total -= 10;
+          extras.push('Întreținere (-10 lei)');
+        }
+        document.querySelectorAll('.extraCheck:checked').forEach(c => {
+          total += Number(c.dataset.price || 0);
+          extras.push(`${c.dataset.label} (+${c.dataset.price} lei)`);
+        });
+      }
+      total = Math.max(0, total);
+      document.getElementById('totalPrice').textContent = total + ' lei';
+      return { svc, total, extras };
+    }
+
+    serviceSelect.addEventListener('change', calcTotal);
+    document.getElementById('maintenanceCheck').addEventListener('change', calcTotal);
+    document.querySelectorAll('.extraCheck').forEach(c => c.addEventListener('change', calcTotal));
+
+    const dateInput = document.getElementById('bookingDate');
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.min = today;
+    dateInput.value = today;
+
+    document.getElementById('confirmBookingBtn').addEventListener('click', () => {
+      const name = document.getElementById('clientName').value.trim();
+      const phone = document.getElementById('clientPhone').value.trim();
+      const date = dateInput.value;
+      const time = document.getElementById('bookingTime').value;
+      if (!name || !phone || !date) {
+        toast('Completează numele, telefonul și data.');
+        return;
+      }
+      if (new Date(date + 'T12:00:00').getDay() === 0) {
+        toast('Duminica este închis. Alege Luni–Sâmbătă.');
+        return;
+      }
+      const { svc, total, extras } = calcTotal();
+      const code = 'STF-' + Math.floor(1000 + Math.random() * 9000);
+      bookings.unshift({ code, name, phone, service: svc.name, extras, total, date, time });
+      store.set('stef_bookings', bookings);
+
+      lastMessage =
+        `Bună! Am făcut o cerere de programare la stefania Brows & nails (${code}):\n` +
+        `• Serviciu: ${svc.name}${extras.length ? ' (' + extras.join(', ') + ')' : ''}\n` +
+        `• Data & Ora: ${date} la ${time}\n` +
+        `• Total estimat: ${total} lei\n` +
+        `• Nume: ${name} | Tel: ${phone}`;
+
+      document.getElementById('confirmText').innerHTML =
+        `<strong>Cod confirmare: ${code}</strong><br>${svc.name} • ${date} la ${time} • <strong>${total} lei</strong>`;
+      document.getElementById('confirmBox').classList.add('show');
+      toast('Programare salvată!');
+    });
+
+    document.getElementById('sendWaBtn').addEventListener('click', () => {
+      const cleanPhone = (waSalon || '').replace(/\D/g, '');
+      window.open(`https://wa.me/${cleanPhone}?text=${encodeURIComponent(lastMessage)}`, '_blank', 'noopener,noreferrer');
+    });
+
+    document.getElementById('copyIgBtn').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(lastMessage); } catch {}
+      toast('Mesaj copiat. Deschid Instagram...');
+      window.open('https://www.instagram.com/stefinail.tech/', '_blank', 'noopener,noreferrer');
+    });
+
+    const qWrap = document.getElementById('browsQuestions');
+    BROWS_QUESTIONS.forEach(([q, note], i) => {
+      const div = document.createElement('div');
+      div.className = 'q-row';
+      div.innerHTML = `
+        <div><strong>${q}</strong></div>
+        <div class="q-controls">
+          <label style="margin:0;font-weight:500;"><input type="radio" name="bq${i}" value="DA" checked> DA</label>
+          <label style="margin:0;font-weight:500;"><input type="radio" name="bq${i}" value="NU"> NU</label>
+          <span class="q-note">${note}</span>
+        </div>`;
+      qWrap.appendChild(div);
+    });
+
+    const sigCanvas = document.getElementById('sigCanvas');
+    const ctx = sigCanvas.getContext('2d');
+    ctx.strokeStyle = '#741b47';
+    ctx.lineWidth = 2.5;
+    ctx.lineCap = 'round';
+    let drawing = false;
+
+    function pos(e) {
+      const rect = sigCanvas.getBoundingClientRect();
+      const pt = e.touches ? e.touches[0] : e;
+      return {
+        x: (pt.clientX - rect.left) * (sigCanvas.width / rect.width),
+        y: (pt.clientY - rect.top) * (sigCanvas.height / rect.height)
+      };
+    }
+
+    sigCanvas.addEventListener('pointerdown', e => {
+      drawing = true;
+      const p = pos(e);
+      ctx.beginPath();
+      ctx.moveTo(p.x, p.y);
+    });
+    sigCanvas.addEventListener('pointermove', e => {
+      if (!drawing) return;
+      const p = pos(e);
+      ctx.lineTo(p.x, p.y);
+      ctx.stroke();
+    });
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev =>
+      sigCanvas.addEventListener(ev, () => { drawing = false; })
+    );
+
+    document.getElementById('clearSigBtn').addEventListener('click', () => {
+      ctx.clearRect(0, 0, sigCanvas.width, sigCanvas.height);
+    });
+
+    document.getElementById('saveBrowsBtn').addEventListener('click', () => {
+      const name = document.getElementById('browsName').value.trim();
+      const phone = document.getElementById('browsPhone').value.trim();
+      if (!name || !phone) {
+        toast('Completează numele și telefonul pentru fișă.');
+        return;
+      }
+      browsForms.unshift({
+        name,
+        phone,
+        gdpr: document.getElementById('gdprAgree').value,
+        photo: document.getElementById('photoAgree').value,
+        date: new Date().toLocaleDateString('ro-RO')
+      });
+      store.set('stef_brows', browsForms);
+      toast('Fișa Brows a fost salvată.');
+    });
+
+    function renderCard(phone) {
+      const c = cards[phone];
+      if (!c) return;
+      document.getElementById('loyaltyCardBox').style.display = 'block';
+      document.getElementById('cardOwner').textContent = c.name;
+      document.getElementById('cardCode').textContent = c.code;
+      document.getElementById('cardCount').textContent = `${c.stamps}/10`;
+      const grid = document.getElementById('stampsGrid');
+      grid.innerHTML = '';
+      for (let i = 1; i <= 10; i++) {
+        const d = document.createElement('div');
+        d.className = 'stamp' + (i <= c.stamps ? ' done' : '');
+        d.textContent = i <= c.stamps ? '♥' : i;
+        grid.appendChild(d);
+      }
+    }
+
+    document.getElementById('activateCardBtn').addEventListener('click', () => {
+      const name = document.getElementById('loyaltyName').value.trim();
+      const phone = document.getElementById('loyaltyPhone').value.trim();
+      if (!phone) {
+        toast('Introdu numărul de telefon.');
+        return;
+      }
+      if (!cards[phone]) {
+        cards[phone] = {
+          name: name || 'Clientă',
+          phone,
+          code: 'FID-' + Math.floor(1000 + Math.random() * 9000),
+          stamps: 0
+        };
+        store.set('stef_cards', cards);
+      }
+      renderCard(phone);
+      toast('Cardul de fidelitate este activ.');
+    });
+
+    const starButtons = document.querySelectorAll('#starPicker .star-btn');
+    starButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedStars = Number(btn.dataset.star);
+        starButtons.forEach(b => b.classList.toggle('on', Number(b.dataset.star) <= selectedStars));
+      });
+    });
+
+    function readFilesAsDataUrls(files) {
+      const list = Array.from(files || []).slice(0, 4);
+      return Promise.all(list.map(file => new Promise(resolve => {
+        const reader = new FileReader();
+        reader.onload = () => resolve({ type: file.type.startsWith('video') ? 'video' : 'image', src: reader.result });
+        reader.onerror = () => resolve(null);
+        reader.readAsDataURL(file);
+      }))).then(items => items.filter(Boolean));
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+
+    function renderReviews() {
+      const el = document.getElementById('reviewsList');
+      if (!reviews.length) {
+        el.innerHTML = '<div class="list-card">Nu există recenzii încă. Fii prima care lasă o părere!</div>';
+        return;
+      }
+      el.innerHTML = reviews.map(r => {
+        const stars = '★'.repeat(r.stars) + '☆'.repeat(5 - r.stars);
+        const mediaHtml = (r.media && r.media.length)
+          ? '<div class="review-media">' + r.media.map(m =>
+              m.type === 'video'
+                ? `<video controls playsinline src="${m.src}"></video>`
+                : `<img src="${m.src}" alt="Poză recenzie" loading="lazy" />`
+            ).join('') + '</div>'
+          : '';
+        return `
+          <div class="list-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <strong>${escapeHtml(r.name)}${r.service ? ' • ' + escapeHtml(r.service) : ''}</strong>
+              <span class="review-stars">${stars}</span>
+            </div>
+            <div style="margin-top:6px;">${escapeHtml(r.text)}</div>
+            ${mediaHtml}
+            <div class="hint">${escapeHtml(r.date)}</div>
+          </div>`;
+      }).join('');
+    }
+
+    document.getElementById('submitReviewBtn').addEventListener('click', async () => {
+      const name = document.getElementById('revName').value.trim();
+      const service = document.getElementById('revService').value;
+      const text = document.getElementById('revText').value.trim();
+      const mediaInput = document.getElementById('revMedia');
+      if (!name || !text) {
+        toast('Completează numele și textul recenziei.');
+        return;
+      }
+      const media = await readFilesAsDataUrls(mediaInput.files);
+      reviews.unshift({
+        id: 'R-' + Date.now(),
+        name,
+        service,
+        stars: selectedStars,
+        text,
+        media,
+        date: new Date().toLocaleDateString('ro-RO')
+      });
+      const ok = store.set('stef_reviews', reviews);
+      if (!ok) {
+        reviews[0].media = [];
+        store.set('stef_reviews', reviews);
+        toast('Recenzie salvată fără fișiere (prea mari pentru memoria browserului).');
+      } else {
+        toast('Mulțumim! Recenzia a fost publicată.');
+      }
+      document.getElementById('revText').value = '';
+      mediaInput.value = '';
+      renderReviews();
+    });
+
+    document.getElementById('unlockBtn').addEventListener('click', () => {
+      const val = document.getElementById('pinInput').value;
+      if (simpleHash(val) === ADMIN_PIN_HASH) {
+        document.getElementById('adminLock').style.display = 'none';
+        document.getElementById('adminBody').style.display = 'block';
+        document.getElementById('waSalonInput').value = waSalon;
+        renderAdmin();
+      } else {
+        toast('Cod incorect.');
+      }
+    });
+
+    document.getElementById('saveWaBtn').addEventListener('click', () => {
+      waSalon = document.getElementById('waSalonInput').value.trim();
+      store.set('stef_wa', waSalon);
+      toast('Numărul WhatsApp a fost salvat.');
+    });
+
+    document.getElementById('publishSlotBtn').addEventListener('click', () => {
+      slotBanner = document.getElementById('slotMsgInput').value.trim();
+      store.set('stef_banner', slotBanner);
+      renderBanner();
+      toast('Anunțul a fost publicat.');
+    });
+
+    window.deleteReview = function(id) {
+      reviews = reviews.filter(r => r.id !== id);
+      store.set('stef_reviews', reviews);
+      renderAdmin();
+      renderReviews();
+      toast('Recenzie ștearsă.');
+    };
+
+    function renderAdmin() {
+      const bEl = document.getElementById('adminBookings');
+      bEl.innerHTML = bookings.length
+        ? bookings.map(b => `<div class="list-card"><strong>${b.code}</strong> — ${escapeHtml(b.name)} (${escapeHtml(b.phone)})<br>${escapeHtml(b.service)} • ${b.date} ${b.time} • <strong>${b.total} lei</strong></div>`).join('')
+        : '<div class="list-card">Nicio programare încă.</div>';
+
+      const lEl = document.getElementById('adminLoyalty');
+      const list = Object.values(cards);
+      lEl.innerHTML = list.length
+        ? list.map(c => `
+            <div class="list-card">
+              <strong>${escapeHtml(c.name)}</strong> (${escapeHtml(c.phone)}) — <strong>${c.stamps}/10 ♥</strong>
+              <button type="button" class="btn secondary" style="width:auto;padding:6px 10px;margin-top:6px;" onclick="addStamp('${c.phone}')">+1 Ștampilă</button>
+            </div>`).join('')
+        : '<div class="list-card">Niciun card activat.</div>';
+
+      const rEl = document.getElementById('adminReviews');
+      rEl.innerHTML = reviews.length
+        ? reviews.map(r => `
+            <div class="list-card">
+              <strong>${escapeHtml(r.name)}</strong> (${r.stars}★) — ${escapeHtml(r.text.slice(0, 80))}
+              <button type="button" class="btn secondary" style="width:auto;padding:6px 10px;margin-top:6px;" onclick="deleteReview('${r.id}')">Șterge</button>
+            </div>`).join('')
+        : '<div class="list-card">Nicio recenzie de moderat.</div>';
+    }
+
+    window.addStamp = function(phone) {
+      if (!cards[phone]) return;
+      cards[phone].stamps = (cards[phone].stamps + 1) % 11;
+      store.set('stef_cards', cards);
+      renderAdmin();
+      if (document.getElementById('loyaltyPhone').value.trim() === phone) renderCard(phone);
+      toast('Ștampilă actualizată.');
+    };
+
+    renderBanner();
+    calcTotal();
+    renderReviews();
+  </script>
+</body>
+</html>
